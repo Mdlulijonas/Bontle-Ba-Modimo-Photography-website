@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bontle Ba Modimo — Photography | Pretoria</title>
+  <meta name="description" content="Pretoria-based corporate, wedding and portrait photographer. Authentic, heartfelt imagery that captures your story." />
+  <meta name="keywords" content="corporate photographer pretoria, pretoria wedding photographer, family photographer pretoria, candid wedding photography, professional headshots pretoria" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" href="data:,">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ProfessionalService",
+    "name":"Bontle Ba Modimo Photography",
+    "url":".",
+    "description":"Corporate, wedding and portrait photographer in Pretoria. Authentic, heartfelt imagery.",
+    "areaServed":"Pretoria, Gauteng, South Africa",
+    "priceRange":"R1,800 - R15,000+"
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#070707; --bg-soft:#0f0f10; --fg:#f6f6f5; --muted:#9d9d9d;
+      --accent:#ffffff; --radius:16px; --container:1200px;
+      --glass:rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--fg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Layout container */
+    .wrap{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(7,7,7,.95),rgba(7,7,7,.6));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.6px}
+    .brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#fff,#eee);display:inline-block}
+    nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:600;opacity:.9}
+    .nav-actions{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:transparent;color:var(--fg);cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--fg);color:var(--bg);border:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.06)}
+    .btn:focus{outline:3px solid rgba(255,255,255,.06);outline-offset:4px}
+
+    /* Hero with video background */
+    .hero{position:relative;min-height:84vh;display:grid;place-items:center;text-align:center;padding:60px 0;overflow:hidden}
+    .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(105%) brightness(.55);z-index:-2}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.2),rgba(7,7,7,.8));z-index:-1}
+    .hero-inner{max-width:920px;padding:20px}
+    .eyebrow{display:inline-block;color:var(--muted);letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px;font-size:.82rem}
+    h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 14px;line-height:1.02}
+    .lead{font-size:clamp(1rem,1.6vw,1.2rem);color:#e9e9e9;max-width:760px;margin:0 auto}
+    .hero-ctas{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    /* Sections */
+    section{padding:84px 0;border-top:1px solid rgba(255,255,255,.02)}
+    h2{font-size:clamp(1.4rem,2.6vw,2.2rem);margin:0 0 10px;text-align:center}
+    p.lead-sub{max-width:820px;margin:0 auto;color:var(--muted);text-align:center}
+
+    /* About */
+    .about-grid{display:grid;gap:28px;align-items:center}
+    @media(min-width:900px){.about-grid{grid-template-columns:1fr 420px}}
+
+    .card{background:var(--bg-soft);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.03);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+    .card .card-inner{padding:22px}
+
+    .headshot{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%);aspect-ratio:4/5}
+
+    .awards{margin-top:12px;color:var(--muted);font-size:.95rem;line-height:1.6}
+
+    /* Gallery */
+    .gallery-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+    .chip{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.05);background:transparent;cursor:pointer;font-weight:700;opacity:.9}
+    .chip.active{background:var(--fg);color:var(--bg)}
+    .masonry{column-gap:16px}
+    @media(min-width:700px){.masonry{columns:2}}
+    @media(min-width:1100px){.masonry{columns:3}}
+    .masonry figure{break-inside:avoid;margin:0 0 16px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;border:1px solid rgba(255,255,255,.03)}
+    .masonry img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%) contrast(105%);transition:transform .28s}
+    .masonry figure:hover img{transform:scale(1.03)}
+    .caption{position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));font-weight:700;color:#fff}
+
+    /* Services grid */
+    .services-grid{display:grid;gap:18px}
+    @media(min-width:900px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+    .services-grid .card-inner{min-height:140px}
+
+    /* Pricing */
+    .price-grid{display:grid;gap:18px}
+    @media(min-width:900px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+    .price{padding:22px;text-align:center}
+    .price .amount{font-size:1.6rem;font-weight:800;margin-top:8px}
+
+    /* Contact */
+    form{display:grid;gap:12px;max-width:600px;margin:0 auto}
+    input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.04);background:transparent;color:var(--fg)}
+    input::placeholder,textarea::placeholder{color:var(--muted)}
+    textarea{min-height:140px;resize:vertical}
+    .note{font-size:.95rem;color:var(--muted);text-align:center;margin-top:8px}
+
+    /* Footer */
+    footer{padding:38px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,.02)}
+
+    /* Lightbox dialog */
+    dialog#lb{border:none;background:transparent;padding:0;border-radius:12px}
+    dialog#lb::backdrop{background:rgba(207, 198, 198, 0.7)}
+    .lightbox-img{max-width:min(92vw,1200px);height:auto;display:block;border-radius:12px}
+
+    /* Utilities */
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    
+    /* NEW: Consistent image sizing */
+    .masonry figure {
+      height: 300px; /* Fixed height for all images */
+      overflow: hidden;
+    }
+    
+    .masonry img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Ensures images fill the container nicely */
+    }
+    
+    /* NEW: White background for active filter buttons */
+    .gallery-controls {
+      background: rgba(228, 222, 222, 0.05);
+      padding: 15px;
+      border-radius: var(--radius);
+    }
+    
+    .chip.active {
+      background: white;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Primary">
+      <div class="brand" aria-hidden="true">
+        <span class="logo" title="Bontle Ba Modimo"></span>
+        <span>Bontle Ba Modimo</span>
+      </div>
+      <div class="nav-actions" role="menubar">
+        <nav aria-label="Main">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#work">Portfolio</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <div style="margin-left:18px">
+          <a class="btn ghost" href="#contact">Inquire</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-heading">
+      <!-- Video src is a safe placeholder; replace with your MP4/WEBM -->
+      <video autoplay muted loop playsinline preload="auto" poster="" aria-hidden="true">
+        <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+        <!-- Fallback image declared via poster or CSS if video fails -->
+      </video>
+      <div class="overlay" aria-hidden="true"></div>
+
+      <div class="hero-inner wrap">
+        <span class="eyebrow">Pretoria • South Africa</span>
+        <h1 id="hero-heading">Capturing Your Story for a Lifetime.</h1>
+        <p class="lead">Specializing in heartfelt and authentic imagery, I create visual narratives of your most precious moments to be cherished for generations.</p>
+        <div class="hero-ctas" role="group" aria-label="Primary actions">
+          <a class="btn primary" href="#work">View My Portfolio</a>
+          <a class="btn" href="#contact">Inquire Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="wrap about-grid">
+        <div>
+          <h2 id="about-heading">The Story Behind the Lens</h2>
+          <p class="lead-sub">As a child, Bontle Ba Modimo was fascinated by the power of a single image to tell a story and evoke a feeling. That childhood curiosity blossomed into a lifelong passion for preserving genuine human connection.</p>
+          <p>Today, Bontle brings a patient, observant, and heartfelt approach to every session. She believes the most beautiful photographs aren't posed, but discovered—in the quiet glance, the unrestrained laughter, and the fleeting, tender moments in between. Her work is dedicated to creating a visual legacy for her clients, transforming life's most precious chapters into a timeless art form.</p>
+          <p>Based in Pretoria, Bontle specializes in corporate, wedding, and portrait photography that feels authentic, elegant, and true.</p>
+
+          <div class="awards">
+            <strong>Awards & Publications (examples):</strong>
+            <ul class="muted">
+              <li>Top 10 Wedding Photographers in Gauteng — 2023</li>
+              <li>Featured in [Magazine Name]</li>
+              <li>Best of Pretoria — Portrait Photography</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:18px">
+            <a class="btn primary" href="#work">View My Portfolio</a>
+            <a class="btn" href="#contact" style="margin-left:10px">Get In Touch</a>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Headshot">
+          <img class="headshot" alt="Professional headshot placeholder" src="image6.jpeg">
+        </aside>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <h2 id="work-heading">My Work</h2>
+        <p class="lead-sub">Click on any picture to discover the magic Behind</p>
+        <p class="lead-sub">Welcome to my curated collection of moments and memories. Each gallery is a unique story told through light, emotion, and connection. Explore the categories below to discover the artistry behind the lens and see how we can tell your story.</p>
+
+        <div class="gallery-controls" role="tablist" aria-label="Gallery categories">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="corporate" role="tab">Corporate Portraits</button>
+          <button class="chip" data-filter="weddings" role="tab">Weddings</button>
+          <button class="chip" data-filter="families" role="tab">Families & Couples</button>
+        </div>
+
+        <div class="masonry" id="gallery">
+          <!-- Corporate -->
+          <figure data-cat="corporate">
+            <img alt="Executive headshot" src="image1.jpeg">
+            <figcaption class="caption">Executive headshot</figcaption>
+          </figure>
+
+          <figure data-cat="corporate">
+            <img alt="Team culture photograph" src="image2.jpeg">
+            <figcaption class="caption">Team culture</figcaption>
+          </figure>
+
+          <!-- Weddings -->
+          <figure data-cat="weddings">
+            <img alt="Candid wedding moment" src="image3.jpeg">
+            <figcaption class="caption">Candid wedding moment</figcaption>
+          </figure>
+
+          <figure data-cat="weddings">
+            <img alt="First dance" src="image4.jpeg">
+            <figcaption class="caption">First dance</figcaption>
+          </figure>
+
+          <!-- Families -->
+          <figure data-cat="families">
+            <img alt="Family walk" src="image5.jpeg">
+            <figcaption class="caption">Family walk</figcaption>
+          </figure>
+          
+      
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <h2 id="services-heading">The Experience</h2>
+        <p class="lead-sub">Your brand is built on the talent and passion of your team. I specialize in creating professional, authentic imagery that captures your company's culture and elevates your professional presence. More than just headshots, we create visual assets that tell your brand's story, connect with your audience, and build trust.</p>
+
+        <div class="services-grid" style="margin-top:26px">
+          <div class="card">
+            <div class="card-inner">
+              <h3>Corporate Photography</h3>
+              <p class="muted">Professional headshots, team & culture sessions, on-location or in-studio. Ideal for websites, annual reports and LinkedIn profiles.</p>
+              <h4 style="margin-top:14px">Standard Corporate Package</h4>
+              <ul class="muted">
+                <li>Pre-session consultation</li>
+                <li>Up to 2 hours of shooting</li>
+                <li>Professional editing & retouching</li>
+                <li>Online gallery & download</li>
+                <li>10 high-resolution images with print release</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-inner">
+              <h3>Weddings</h3>
+              <p class="muted">Documentary-style wedding photography capturing both candid & emotive moments from preparation to reception.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-inner">
+              <h3>Families & Couples</h3>
+              <p class="muted">Relaxed, natural sessions that celebrate genuine connection—perfect for heirloom prints and personal galleries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" aria-labelledby="pricing-heading">
+      <div class="wrap">
+        <h2 id="pricing-heading">Investment</h2>
+        <p class="lead-sub">Investing in professional photography is an investment in a lasting legacy. Collections are crafted to provide exceptional value and can be tailored to your vision.</p>
+
+        <div class="price-grid" style="margin-top:22px">
+          <div class="card price">
+            <div class="card-inner">
+              <h3>Corporate</h3>
+              <div class="amount">Starting at R2,500</div>
+              <small class="muted">Standard session • 2 hours • 10 images</small>
+            </div>
+          </div>
+
+          <div class="card price">
+            <div class="card-inner">
+              <h3>Weddings</h3>
+              <div class="amount">Starting at R15,000</div>
+              <small class="muted">Documentary coverage • Custom collections</small>
+            </div>
+          </div>
+
+          <div class="card price">
+            <div class="card-inner">
+              <h3>Portraits</h3>
+              <div class="amount">Starting at R1,800</div>
+              <small class="muted">On-location or studio • Retouching included</small>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:22px">
+          <a class="btn primary" href="#contact">Get the Pricing Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Let's Create Together</h2>
+        <p class="lead-sub">I'm so excited to hear about your story and how we can tell it together. Whether you're planning a corporate shoot, your wedding day, or a personal portrait session, I'm here to help. Fill out the form below to start the conversation.</p>
+
+        <form id="contactForm" aria-label="Contact form" style="margin-top:18px">
+          <label class="sr-only" for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Name *" required>
+
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email Address *" required>
+
+          <label class="sr-only" for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="Phone Number">
+
+          <label class="sr-only" for="type">Type</label>
+          <select id="type" name="type" required>
+            <option value="">Type of Session *</option>
+            <option>Corporate</option>
+            <option>Wedding</option>
+            <option>Portrait</option>
+            <option>Other</option>
+          </select>
+
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your vision and needs... *" required></textarea>
+
+          <input id="ref" name="ref" type="text" placeholder="How did you hear about me?">
+
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+            <button class="btn primary" type="submit">Send Inquiry</button>
+            <div class="note muted">This form demo logs the submission locally. Replace with your endpoint (email/Sheets/API).</div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div>&copy; <span id="year"></span> Bontle Ba Modimo Photography · Pretoria ·By SDD Tech :Email-mdlulijonas@gmail.com <a href="#home" style="color:var(--muted)">Back to top</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox dialog -->
+  <dialog id="lb" aria-hidden="true">
+    <img class="lightbox-img" alt="">
+    <form method="dialog" style="position:absolute;right:10px;top:10px">
+      <button class="btn" aria-label="Close">Close</button>
+    </form>
+  </dialog>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Gallery filtering
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const figs = Array.from(document.querySelectorAll('#gallery figure'));
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(c=>{c.classList.remove('active'); c.setAttribute('aria-selected','false')});
+      ch.classList.add('active'); ch.setAttribute('aria-selected','true');
+      const f = ch.dataset.filter;
+      figs.forEach(fig => {
+        fig.style.display = (f === 'all' || fig.dataset.cat === f) ? 'block' : 'none';
+      });
+    }));
+
+    // Lightbox
+    const lb = document.getElementById('lb');
+    const lbImg = lb.querySelector('.lightbox-img');
+    document.getElementById('gallery').addEventListener('click', (e) => {
+      const fig = e.target.closest('figure');
+      if (!fig) return;
+      const img = fig.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lb.showModal();
+      lb.removeAttribute('aria-hidden');
+    });
+    lb.addEventListener('close', () => lb.setAttribute('aria-hidden','true'));
+    // close on Esc (dialog handles this) and on backdrop click:
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) lb.close();
+    });
+
+    // Contact form demo handler (front-end only)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      if (!form.checkValidity()) {
+        alert('Please complete all required fields.');
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Contact form submission (demo):', data);
+      // mailto fallback (open user's email client prefilled) — optional:
+      const mailto = `mailto:you@example.com?subject=${encodeURIComponent('Website inquiry from ' + (data.name||'visitor'))}&body=${encodeURIComponent(
+        `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nType: ${data.type}\n\nMessage:\n${data.message}\n\nHow they heard: ${data.ref}`
+      )}`;
+      // show quick confirmation then open mail client
+      if (confirm('This demo will open your mail client to send the message. Click OK to proceed, Cancel to only copy message to clipboard.')) {
+        window.location.href = mailto;
+      } else {
+        navigator.clipboard?.writeText(`Email body:\n\n${data.message}`).then(()=> alert('Message copied to clipboard.'));
+      }
+      form.reset();
+    });
+
+    // Accessibility: keyboard focus visible toggle
+    (function(){
+      const body = document.body;
+      function handleFirstTab(e) {
+        if (e.key === 'Tab') {
+          body.classList.add('show-focus');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+</body>
+</html>
